@@ -255,6 +255,23 @@ class _RemoteDatabase implements IRemoteDatabase {
   }
 
   @override
+  Future<Either<RemoteDatabaseExceptions, dynamic>> rpc({
+    required String function,
+    Map<String, dynamic>? params,
+    String? schema,
+  }) async {
+    try {
+      final result = await _client
+          .schema(schema ?? 'public')
+          .rpc<dynamic>(function, params: params);
+
+      return Right(result);
+    } on Exception catch (e) {
+      return Left(RemoteDatabaseExceptions.rpcFailure(e));
+    }
+  }
+
+  @override
   QueryBuilder query(String table, {String? schema}) {
     return QueryBuilder(client: _client, table: table, schema: schema);
   }

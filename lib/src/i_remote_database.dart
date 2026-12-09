@@ -155,6 +155,29 @@ abstract interface class IRemoteDatabase {
     String? schema,
   });
 
+  /// Llama la función de Postgres [function] del schema [schema] (por defecto
+  /// `public`) con [params], y devuelve lo que ella devuelve: un escalar, una
+  /// fila, una lista de filas o `null`, según su `returns`.
+  ///
+  /// Sirve para escribir varias filas en una sola transacción: la función
+  /// corre entera o no corre. Si tira un error (un `raise exception`, una
+  /// policy de RLS, un `CHECK`), devuelve `Left(rpcFailure)` con el
+  /// `PostgrestException` original, que trae el código y el mensaje.
+  ///
+  /// Ejemplo:
+  /// ```dart
+  /// final result = await db.rpc(
+  ///   function: 'place_order',
+  ///   params: {'p_items': items},
+  ///   schema: 'shop',
+  /// );
+  /// ```
+  Future<Either<RemoteDatabaseExceptions, dynamic>> rpc({
+    required String function,
+    Map<String, dynamic>? params,
+    String? schema,
+  });
+
   /// Crea un QueryBuilder para consultas avanzadas.
   ///
   /// Permite construir consultas con filtros, ordenamiento y paginación.

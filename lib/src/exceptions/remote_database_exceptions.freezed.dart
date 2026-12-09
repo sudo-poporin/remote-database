@@ -56,7 +56,7 @@ extension RemoteDatabaseExceptionsPatterns on RemoteDatabaseExceptions {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _RemoteDatabaseInsertFailure value)?  insertFailure,TResult Function( _RemoteDatabaseUpdateFailure value)?  updateFailure,TResult Function( _RemoteDatabaseUpsertFailure value)?  upsertFailure,TResult Function( _RemoteDatabaseDeleteFailure value)?  deleteFailure,TResult Function( _RemoteDatabaseSelectFailure value)?  selectFailure,TResult Function( _RemoteDatabaseSelectSingleFailure value)?  selectSingleFailure,TResult Function( RemoteDatabaseNoDataFound value)?  noDataFound,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _RemoteDatabaseInsertFailure value)?  insertFailure,TResult Function( _RemoteDatabaseUpdateFailure value)?  updateFailure,TResult Function( _RemoteDatabaseUpsertFailure value)?  upsertFailure,TResult Function( _RemoteDatabaseDeleteFailure value)?  deleteFailure,TResult Function( _RemoteDatabaseSelectFailure value)?  selectFailure,TResult Function( _RemoteDatabaseSelectSingleFailure value)?  selectSingleFailure,TResult Function( _RemoteDatabaseRpcFailure value)?  rpcFailure,TResult Function( RemoteDatabaseNoDataFound value)?  noDataFound,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _RemoteDatabaseInsertFailure() when insertFailure != null:
@@ -65,7 +65,8 @@ return updateFailure(_that);case _RemoteDatabaseUpsertFailure() when upsertFailu
 return upsertFailure(_that);case _RemoteDatabaseDeleteFailure() when deleteFailure != null:
 return deleteFailure(_that);case _RemoteDatabaseSelectFailure() when selectFailure != null:
 return selectFailure(_that);case _RemoteDatabaseSelectSingleFailure() when selectSingleFailure != null:
-return selectSingleFailure(_that);case RemoteDatabaseNoDataFound() when noDataFound != null:
+return selectSingleFailure(_that);case _RemoteDatabaseRpcFailure() when rpcFailure != null:
+return rpcFailure(_that);case RemoteDatabaseNoDataFound() when noDataFound != null:
 return noDataFound(_that);case _:
   return orElse();
 
@@ -84,7 +85,7 @@ return noDataFound(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _RemoteDatabaseInsertFailure value)  insertFailure,required TResult Function( _RemoteDatabaseUpdateFailure value)  updateFailure,required TResult Function( _RemoteDatabaseUpsertFailure value)  upsertFailure,required TResult Function( _RemoteDatabaseDeleteFailure value)  deleteFailure,required TResult Function( _RemoteDatabaseSelectFailure value)  selectFailure,required TResult Function( _RemoteDatabaseSelectSingleFailure value)  selectSingleFailure,required TResult Function( RemoteDatabaseNoDataFound value)  noDataFound,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _RemoteDatabaseInsertFailure value)  insertFailure,required TResult Function( _RemoteDatabaseUpdateFailure value)  updateFailure,required TResult Function( _RemoteDatabaseUpsertFailure value)  upsertFailure,required TResult Function( _RemoteDatabaseDeleteFailure value)  deleteFailure,required TResult Function( _RemoteDatabaseSelectFailure value)  selectFailure,required TResult Function( _RemoteDatabaseSelectSingleFailure value)  selectSingleFailure,required TResult Function( _RemoteDatabaseRpcFailure value)  rpcFailure,required TResult Function( RemoteDatabaseNoDataFound value)  noDataFound,}){
 final _that = this;
 switch (_that) {
 case _RemoteDatabaseInsertFailure():
@@ -93,7 +94,8 @@ return updateFailure(_that);case _RemoteDatabaseUpsertFailure():
 return upsertFailure(_that);case _RemoteDatabaseDeleteFailure():
 return deleteFailure(_that);case _RemoteDatabaseSelectFailure():
 return selectFailure(_that);case _RemoteDatabaseSelectSingleFailure():
-return selectSingleFailure(_that);case RemoteDatabaseNoDataFound():
+return selectSingleFailure(_that);case _RemoteDatabaseRpcFailure():
+return rpcFailure(_that);case RemoteDatabaseNoDataFound():
 return noDataFound(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -111,7 +113,7 @@ return noDataFound(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _RemoteDatabaseInsertFailure value)?  insertFailure,TResult? Function( _RemoteDatabaseUpdateFailure value)?  updateFailure,TResult? Function( _RemoteDatabaseUpsertFailure value)?  upsertFailure,TResult? Function( _RemoteDatabaseDeleteFailure value)?  deleteFailure,TResult? Function( _RemoteDatabaseSelectFailure value)?  selectFailure,TResult? Function( _RemoteDatabaseSelectSingleFailure value)?  selectSingleFailure,TResult? Function( RemoteDatabaseNoDataFound value)?  noDataFound,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _RemoteDatabaseInsertFailure value)?  insertFailure,TResult? Function( _RemoteDatabaseUpdateFailure value)?  updateFailure,TResult? Function( _RemoteDatabaseUpsertFailure value)?  upsertFailure,TResult? Function( _RemoteDatabaseDeleteFailure value)?  deleteFailure,TResult? Function( _RemoteDatabaseSelectFailure value)?  selectFailure,TResult? Function( _RemoteDatabaseSelectSingleFailure value)?  selectSingleFailure,TResult? Function( _RemoteDatabaseRpcFailure value)?  rpcFailure,TResult? Function( RemoteDatabaseNoDataFound value)?  noDataFound,}){
 final _that = this;
 switch (_that) {
 case _RemoteDatabaseInsertFailure() when insertFailure != null:
@@ -120,7 +122,8 @@ return updateFailure(_that);case _RemoteDatabaseUpsertFailure() when upsertFailu
 return upsertFailure(_that);case _RemoteDatabaseDeleteFailure() when deleteFailure != null:
 return deleteFailure(_that);case _RemoteDatabaseSelectFailure() when selectFailure != null:
 return selectFailure(_that);case _RemoteDatabaseSelectSingleFailure() when selectSingleFailure != null:
-return selectSingleFailure(_that);case RemoteDatabaseNoDataFound() when noDataFound != null:
+return selectSingleFailure(_that);case _RemoteDatabaseRpcFailure() when rpcFailure != null:
+return rpcFailure(_that);case RemoteDatabaseNoDataFound() when noDataFound != null:
 return noDataFound(_that);case _:
   return null;
 
@@ -138,7 +141,7 @@ return noDataFound(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( dynamic error)?  insertFailure,TResult Function( dynamic error)?  updateFailure,TResult Function( dynamic error)?  upsertFailure,TResult Function( dynamic error)?  deleteFailure,TResult Function( dynamic error)?  selectFailure,TResult Function( dynamic error)?  selectSingleFailure,TResult Function()?  noDataFound,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( dynamic error)?  insertFailure,TResult Function( dynamic error)?  updateFailure,TResult Function( dynamic error)?  upsertFailure,TResult Function( dynamic error)?  deleteFailure,TResult Function( dynamic error)?  selectFailure,TResult Function( dynamic error)?  selectSingleFailure,TResult Function( dynamic error)?  rpcFailure,TResult Function()?  noDataFound,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _RemoteDatabaseInsertFailure() when insertFailure != null:
 return insertFailure(_that.error);case _RemoteDatabaseUpdateFailure() when updateFailure != null:
@@ -146,7 +149,8 @@ return updateFailure(_that.error);case _RemoteDatabaseUpsertFailure() when upser
 return upsertFailure(_that.error);case _RemoteDatabaseDeleteFailure() when deleteFailure != null:
 return deleteFailure(_that.error);case _RemoteDatabaseSelectFailure() when selectFailure != null:
 return selectFailure(_that.error);case _RemoteDatabaseSelectSingleFailure() when selectSingleFailure != null:
-return selectSingleFailure(_that.error);case RemoteDatabaseNoDataFound() when noDataFound != null:
+return selectSingleFailure(_that.error);case _RemoteDatabaseRpcFailure() when rpcFailure != null:
+return rpcFailure(_that.error);case RemoteDatabaseNoDataFound() when noDataFound != null:
 return noDataFound();case _:
   return orElse();
 
@@ -165,7 +169,7 @@ return noDataFound();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( dynamic error)  insertFailure,required TResult Function( dynamic error)  updateFailure,required TResult Function( dynamic error)  upsertFailure,required TResult Function( dynamic error)  deleteFailure,required TResult Function( dynamic error)  selectFailure,required TResult Function( dynamic error)  selectSingleFailure,required TResult Function()  noDataFound,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( dynamic error)  insertFailure,required TResult Function( dynamic error)  updateFailure,required TResult Function( dynamic error)  upsertFailure,required TResult Function( dynamic error)  deleteFailure,required TResult Function( dynamic error)  selectFailure,required TResult Function( dynamic error)  selectSingleFailure,required TResult Function( dynamic error)  rpcFailure,required TResult Function()  noDataFound,}) {final _that = this;
 switch (_that) {
 case _RemoteDatabaseInsertFailure():
 return insertFailure(_that.error);case _RemoteDatabaseUpdateFailure():
@@ -173,7 +177,8 @@ return updateFailure(_that.error);case _RemoteDatabaseUpsertFailure():
 return upsertFailure(_that.error);case _RemoteDatabaseDeleteFailure():
 return deleteFailure(_that.error);case _RemoteDatabaseSelectFailure():
 return selectFailure(_that.error);case _RemoteDatabaseSelectSingleFailure():
-return selectSingleFailure(_that.error);case RemoteDatabaseNoDataFound():
+return selectSingleFailure(_that.error);case _RemoteDatabaseRpcFailure():
+return rpcFailure(_that.error);case RemoteDatabaseNoDataFound():
 return noDataFound();case _:
   throw StateError('Unexpected subclass');
 
@@ -191,7 +196,7 @@ return noDataFound();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( dynamic error)?  insertFailure,TResult? Function( dynamic error)?  updateFailure,TResult? Function( dynamic error)?  upsertFailure,TResult? Function( dynamic error)?  deleteFailure,TResult? Function( dynamic error)?  selectFailure,TResult? Function( dynamic error)?  selectSingleFailure,TResult? Function()?  noDataFound,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( dynamic error)?  insertFailure,TResult? Function( dynamic error)?  updateFailure,TResult? Function( dynamic error)?  upsertFailure,TResult? Function( dynamic error)?  deleteFailure,TResult? Function( dynamic error)?  selectFailure,TResult? Function( dynamic error)?  selectSingleFailure,TResult? Function( dynamic error)?  rpcFailure,TResult? Function()?  noDataFound,}) {final _that = this;
 switch (_that) {
 case _RemoteDatabaseInsertFailure() when insertFailure != null:
 return insertFailure(_that.error);case _RemoteDatabaseUpdateFailure() when updateFailure != null:
@@ -199,7 +204,8 @@ return updateFailure(_that.error);case _RemoteDatabaseUpsertFailure() when upser
 return upsertFailure(_that.error);case _RemoteDatabaseDeleteFailure() when deleteFailure != null:
 return deleteFailure(_that.error);case _RemoteDatabaseSelectFailure() when selectFailure != null:
 return selectFailure(_that.error);case _RemoteDatabaseSelectSingleFailure() when selectSingleFailure != null:
-return selectSingleFailure(_that.error);case RemoteDatabaseNoDataFound() when noDataFound != null:
+return selectSingleFailure(_that.error);case _RemoteDatabaseRpcFailure() when rpcFailure != null:
+return rpcFailure(_that.error);case RemoteDatabaseNoDataFound() when noDataFound != null:
 return noDataFound();case _:
   return null;
 
@@ -608,6 +614,74 @@ class __$RemoteDatabaseSelectSingleFailureCopyWithImpl<$Res>
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? error = freezed,}) {
   return _then(_RemoteDatabaseSelectSingleFailure(
+freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as dynamic,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _RemoteDatabaseRpcFailure implements RemoteDatabaseExceptions {
+  const _RemoteDatabaseRpcFailure([this.error]);
+  
+
+ final  dynamic error;
+
+/// Create a copy of RemoteDatabaseExceptions
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$RemoteDatabaseRpcFailureCopyWith<_RemoteDatabaseRpcFailure> get copyWith => __$RemoteDatabaseRpcFailureCopyWithImpl<_RemoteDatabaseRpcFailure>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RemoteDatabaseRpcFailure&&const DeepCollectionEquality().equals(other.error, error));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(error));
+}
+
+@override
+String toString() {
+    return 'RemoteDatabaseExceptions.rpcFailure(error: $error)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$RemoteDatabaseRpcFailureCopyWith<$Res> implements $RemoteDatabaseExceptionsCopyWith<$Res> {
+  factory _$RemoteDatabaseRpcFailureCopyWith(_RemoteDatabaseRpcFailure value, $Res Function(_RemoteDatabaseRpcFailure) _then) = __$RemoteDatabaseRpcFailureCopyWithImpl;
+@useResult
+$Res call({
+ dynamic error
+});
+
+
+
+
+}
+/// @nodoc
+class __$RemoteDatabaseRpcFailureCopyWithImpl<$Res>
+    implements _$RemoteDatabaseRpcFailureCopyWith<$Res> {
+  __$RemoteDatabaseRpcFailureCopyWithImpl(this._self, this._then);
+
+  final _RemoteDatabaseRpcFailure _self;
+  final $Res Function(_RemoteDatabaseRpcFailure) _then;
+
+/// Create a copy of RemoteDatabaseExceptions
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? error = freezed,}) {
+  return _then(_RemoteDatabaseRpcFailure(
 freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as dynamic,
   ));
