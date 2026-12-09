@@ -26,6 +26,11 @@ abstract class RemoteDatabaseExceptions
   const factory selectSingleFailure([dynamic error]) =
       _RemoteDatabaseSelectSingleFailure;
 
+  /// Error al llamar una función de Postgres (RPC). [error] es el original,
+  /// por ejemplo el `PostgrestException` con el código y el mensaje que tiró
+  /// la función.
+  const factory rpcFailure([dynamic error]) = _RemoteDatabaseRpcFailure;
+
   /// Error no se encuentra el registro en la base de datos remota.
   const factory noDataFound() = RemoteDatabaseNoDataFound;
 }

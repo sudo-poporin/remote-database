@@ -314,6 +314,92 @@ void main() {
       );
     });
   });
+
+  group('RemoteDatabaseBase.rpc', () {
+    late MockSupabaseClient mockClient;
+    late MockSupabaseQuerySchema mockSchema;
+    late RemoteDatabaseBase database;
+
+    setUp(() {
+      mockClient = MockSupabaseClient();
+      mockSchema = MockSupabaseQuerySchema();
+      database = RemoteDatabaseBase(client: mockClient);
+
+      when(mockClient.schema(any)).thenReturn(mockSchema);
+    });
+
+    void stubRpc(Object? result) {
+      when(mockSchema.rpc<dynamic>(any, params: anyNamed('params')))
+          .thenAnswer((_) => _FakeRpcBuilder(result));
+    }
+
+    test('devuelve lo que devuelve la función', () async {
+      stubRpc(42);
+
+      final result = await database.rpc(function: 'next_id');
+
+      expect(result.getOrElse((_) => null), 42);
+    });
+
+    test('llama la función en el schema pedido y con sus params', () async {
+      stubRpc(null);
+
+      await database.rpc(
+        function: 'write_order',
+        params: {'p_id': 7},
+        schema: 'shop',
+      );
+
+      verify(mockClient.schema('shop')).called(1);
+      verify(mockSchema.rpc<dynamic>('write_order', params: {'p_id': 7}))
+          .called(1);
+    });
+
+    test('sin schema usa public', () async {
+      stubRpc(null);
+
+      await database.rpc(function: 'next_id');
+
+      verify(mockClient.schema('public')).called(1);
+    });
+
+    test(
+      'ante una excepción devuelve Left de rpcFailure con el error',
+      () async {
+        // El que tira PostgREST: el consumidor lee su code y su message.
+        const error = PostgrestException(message: 'no existe', code: 'P0002');
+        when(mockSchema.rpc<dynamic>(any, params: anyNamed('params')))
+            .thenThrow(error);
+
+        final result = await database.rpc(function: 'next_id');
+
+        final failure = result.getLeft().toNullable();
+        expect(
+          failure?.maybeWhen(rpcFailure: (e) => e, orElse: () => null),
+          same(error),
+        );
+        final postgrest = failure?.maybeWhen(
+          rpcFailure: (e) => e as PostgrestException,
+          orElse: () => null,
+        );
+        expect(postgrest?.code, 'P0002');
+      },
+    );
+  });
+}
+
+/// Filter builder de una RPC que resuelve en un valor fijo, por la misma razón
+/// que [_FakeTransformBuilder]: el `await` sólo necesita `then`.
+class _FakeRpcBuilder extends Fake implements PostgrestFilterBuilder<dynamic> {
+  new(this._result);
+
+  final Object? _result;
+
+  @override
+  Future<U> then<U>(
+    FutureOr<U> Function(dynamic) onValue, {
+    Function? onError,
+  }) async => await onValue(_result);
 }
 
 /// Transform builder que resuelve en una lista fija.

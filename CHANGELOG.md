@@ -5,6 +5,29 @@ Todos los cambios notables de este paquete se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es/1.1.0/)
 y el versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [6.1.0] - 2026-12-09
+
+### Agregado
+
+- `rpc({required String function, Map<String, dynamic>? params, String? schema})`
+  en `IRemoteDatabase` y `RemoteDatabaseBase`: llama una función de Postgres
+  (`schema(...).rpc(...)`) y devuelve lo que ella devuelve. Sirve para escribir
+  varias filas en una sola transacción.
+- `RemoteDatabaseExceptions.rpcFailure([error])`: el error de `rpc`, con el
+  original adentro (normalmente el `PostgrestException`, con su `code` y su
+  `message`).
+
+### Por qué es MINOR y no MAJOR
+
+Agrega superficie pública sin cambiar la que existe, como la 5.1.0 con
+`upsertReturning`. Hay dos casos que sí tienen que tocar algo al subir:
+
+- Un `map` o `when` **exhaustivo** sobre `RemoteDatabaseExceptions` tiene que
+  sumar la rama `rpcFailure:`. `maybeWhen`, `maybeMap` y los `*OrNull` siguen
+  compilando sin cambios.
+- Una clase que hace `implements IRemoteDatabase` **sin** `Fake` ni `Mock`
+  detrás tiene que implementar `rpc`.
+
 ## [6.0.0] - 2026-11-15
 
 ### Modificado

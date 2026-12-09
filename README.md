@@ -318,6 +318,29 @@ final insertResult = await db.insert(
 
 > **Nota:** Si no se especifica `schema`, se usa `'public'` por defecto.
 
+### Llamar una función de Postgres (Nuevo en v6.1.0)
+
+`rpc` llama a una función de Postgres. Sirve para escribir varias filas en una
+sola transacción: la función corre entera o no corre.
+
+```dart
+final result = await db.rpc(
+  function: 'place_order',
+  params: {'p_items': items}, // Opcional
+  schema: 'shop', // Opcional, default: 'public'
+);
+
+result.fold(
+  (error) => print('Error al llamar la función: $error'),
+  (data) => print('Devolvió: $data'),
+);
+```
+
+El `Right` trae lo que devuelve la función, tal cual: un escalar, una fila, una
+lista de filas o `null`, según su `returns`. Si la función tira un error (un
+`raise exception`, una policy de RLS, un `CHECK`), devuelve `Left(rpcFailure)`,
+y `error` es el `PostgrestException` original, con el código y el mensaje.
+
 ## Manejo de Errores 🚨
 
 ### Tipos de excepciones
@@ -332,6 +355,7 @@ El paquete utiliza `RemoteDatabaseExceptions` (sealed class con Freezed):
 | `deleteFailure` | Error al eliminar |
 | `selectFailure` | Error en selectFrom |
 | `selectSingleFailure` | Error en selectSingle |
+| `rpcFailure` | Error al llamar una función de Postgres (`rpc`) |
 | `noDataFound` | Registro no encontrado |
 
 ### Pattern matching con excepciones
@@ -345,6 +369,7 @@ result.fold(
     deleteFailure: (e) => print('Delete falló: ${e.error}'),
     selectFailure: (e) => print('Select falló: ${e.error}'),
     selectSingleFailure: (e) => print('SelectSingle falló: ${e.error}'),
+    rpcFailure: (e) => print('Rpc falló: ${e.error}'),
     noDataFound: (_) => print('No se encontraron datos'),
   ),
   (data) => print('Éxito: $data'),
@@ -386,6 +411,7 @@ result.fold(
 | `upsert(table, data, [onConflict], [schema])` | `Either<..., void>` | Insert o update |
 | `delete(table, where, [schema])` | `Either<..., void>` | Elimina registros |
 | `deleteWhereIn(table, column, values, where, [schema])` | `Either<..., void>` | Elimina registros cuya columna está en una lista |
+| `rpc(function, [params], [schema])` | `Either<..., dynamic>` | Llama una función de Postgres |
 | `query(table, [schema])` | `QueryBuilder` | Crea Query Builder |
 
 > **Nuevo en v1.1.0:** Todos los métodos ahora aceptan el parámetro opcional
