@@ -366,7 +366,8 @@ void main() {
     test(
       'ante una excepción devuelve Left de rpcFailure con el error',
       () async {
-        final error = Exception('boom');
+        // El que tira PostgREST: el consumidor lee su code y su message.
+        const error = PostgrestException(message: 'no existe', code: 'P0002');
         when(mockSchema.rpc<dynamic>(any, params: anyNamed('params')))
             .thenThrow(error);
 
@@ -377,6 +378,11 @@ void main() {
           failure?.maybeWhen(rpcFailure: (e) => e, orElse: () => null),
           same(error),
         );
+        final postgrest = failure?.maybeWhen(
+          rpcFailure: (e) => e as PostgrestException,
+          orElse: () => null,
+        );
+        expect(postgrest?.code, 'P0002');
       },
     );
   });
